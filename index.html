@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L1 QC Tracker</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CiAgPGRlZnM+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiMwZTRmNmUiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMGEyZDRhIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJzaGluZSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjMjJjNTVlIi8+CiAgICAgIDxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzE2YTM0YSIvPgogICAgPC9saW5lYXJHcmFkaWVudD4KICA8L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTQiIGZpbGw9InVybCgjYmcpIi8+CiAgPHJlY3QgeD0iMCIgeT0iMCIgd2lkdGg9IjY0IiBoZWlnaHQ9IjUiIHJ4PSIzIiBmaWxsPSIjMjJjNTVlIiBvcGFjaXR5PSIwLjciLz4KICA8Y2lyY2xlIGN4PSIyNyIgY3k9IjI2IiByPSIxMiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNGFhZmQ0IiBzdHJva2Utd2lkdGg9IjMuNSIgb3BhY2l0eT0iMC45Ii8+CiAgPHBvbHlsaW5lIHBvaW50cz0iMjEsMjYgMjUuNSwzMSAzNCwyMCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjMjJjNTVlIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgogIDxsaW5lIHgxPSIzNiIgeTE9IjM1IiB4Mj0iNDYiIHkyPSI0NiIgc3Ryb2tlPSIjNGFhZmQ0IiBzdHJva2Utd2lkdGg9IjMuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBvcGFjaXR5PSIwLjkiLz4KICA8cmVjdCB4PSIxMiIgeT0iNDQiIHdpZHRoPSIxNiIgaGVpZ2h0PSIyLjUiIHJ4PSIxLjIiIGZpbGw9IiM0YWFmZDQiIG9wYWNpdHk9IjAuNCIvPgogIDxyZWN0IHg9IjEyIiB5PSI1MCIgd2lkdGg9IjExIiBoZWlnaHQ9IjIuNSIgcng9IjEuMiIgZmlsbD0iIzRhYWZkNCIgb3BhY2l0eT0iMC4zIi8+Cjwvc3ZnPg==">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f7f8fa;--surface:#fff;--surface2:#f1f3f7;
+  --border:#e2e5ea;--border2:#cdd1d9;
+  --text:#1a1d23;--text2:#5a6070;--text3:#9099aa;
+  --accent:#0f2d4a;--accent2:#1a4a72;
+  --green:#16a34a;--green-bg:#dcfce7;
+  --red:#dc2626;--red-bg:#fee2e2;
+  --amber:#b45309;--amber-bg:#fef3c7;
+  --blue:#1d4ed8;--blue-bg:#dbeafe;
+  --radius:8px;--radius-lg:12px;
+  --shadow:0 1px 3px rgba(0,0,0,.08),0 1px 2px rgba(0,0,0,.04);
+  --shadow-md:0 4px 12px rgba(0,0,0,.10),0 2px 6px rgba(0,0,0,.06);
+}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1117;--surface:#1a1d26;--surface2:#232733;--border:#2d3240;--border2:#3d4455;--text:#eceef2;--text2:#9099aa;--text3:#5a6070;--accent:#3b82f6;--accent2:#2563eb;--green:#4ade80;--green-bg:#052e16;--red:#f87171;--red-bg:#450a0a;--amber:#fbbf24;--amber-bg:#451a03;--blue:#60a5fa;--blue-bg:#1e3a5f;}}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text);font-size:14px;line-height:1.5;min-height:100vh}
+.topbar{background:linear-gradient(135deg,#0a1f35 0%,#0f2d4a 50%,#0e3d5c 100%);color:#fff;display:flex;align-items:center;gap:16px;padding:0 32px;height:76px;position:sticky;top:0;z-index:50;box-shadow:0 3px 16px rgba(0,0,0,.28)}
+.topbar-logo{width:42px;height:42px;background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 2px 8px rgba(34,197,94,.35)}
+.topbar-logo svg{width:26px;height:26px}
+.topbar-center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.topbar-main-title{font-size:26px;font-weight:800;letter-spacing:.04em;line-height:1.15;text-shadow:0 1px 12px rgba(34,197,94,.25)}
+.topbar-sub{font-size:12px;opacity:.65;letter-spacing:.06em;text-transform:uppercase;margin-top:1px}
+.topbar-right{display:flex;align-items:center;gap:12px;min-width:160px;justify-content:flex-end}
+.topbar-count{font-size:12px;opacity:.6;white-space:nowrap;min-width:100px;text-align:right}
+.logout-btn{display:flex;align-items:center;gap:6px;padding:5px 12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.22);border-radius:6px;color:#fff;font-size:12px;font-weight:500;font-family:inherit;cursor:pointer;transition:background .15s}
+.logout-btn:hover{background:rgba(255,255,255,.22)}
+.tabs{background:var(--surface);border-bottom:1px solid var(--border);display:flex;padding:0 24px}
+.tab{padding:12px 18px;font-size:13px;font-weight:500;color:var(--text2);cursor:pointer;border:none;background:none;border-bottom:2px solid transparent;margin-bottom:-1px;display:flex;align-items:center;gap:6px;transition:color .15s;font-family:inherit}
+.tab:hover{color:var(--text)}.tab.active{color:var(--accent);border-bottom-color:var(--accent)}.tab svg{width:15px;height:15px}
+.main{max-width:1000px;margin:0 auto;padding:24px 20px 60px}
+.view{display:none}.view.active{display:block}
+.section{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:20px;margin-bottom:16px;box-shadow:var(--shadow)}
+.section-title{font-size:14px;font-weight:700;color:var(--text);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.section-title svg{width:16px;height:16px;color:var(--text2)}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px}
+.grid-fields{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.grid-2,.grid-3,.grid-fields{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:5px}
+.field label{font-size:12px;font-weight:500;color:var(--text2)}
+.field input,.field select{width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius);font-size:13.5px;font-family:inherit;background:var(--surface);color:var(--text);transition:border-color .15s;appearance:none;-webkit-appearance:none}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,45,74,.1)}
+.field select{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%239099aa%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpolyline points=%276 9 12 15 18 9%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:30px}
+.req{color:#e05a30;margin-left:2px}
+.cb-group{display:flex;flex-direction:column;gap:5px}
+.cb-group-label{font-size:12px;font-weight:500;color:var(--text2);margin-bottom:2px}
+.cb-options{display:flex;gap:8px;flex-wrap:wrap}
+.cb-option{display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 12px;border:1px solid var(--border);border-radius:var(--radius);background:var(--surface2);font-size:13px;color:var(--text);transition:all .15s;user-select:none;white-space:nowrap}
+.cb-option:hover{border-color:var(--border2);background:var(--surface)}
+.cb-option input[type=radio]{width:15px;height:15px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.cb-option.selected{border-color:var(--accent);background:var(--blue-bg);color:var(--blue);font-weight:500}
+.cb-option .pts{display:none}
+.score-card{background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);color:#fff;border-radius:var(--radius-lg);padding:16px 20px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.score-main{font-size:32px;font-weight:700;line-height:1}
+.score-label{font-size:12px;opacity:.7;margin-top:2px}
+.score-max{font-size:13px;opacity:.6}
+.tf-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px}
+.tf-card-label{font-size:12px;font-weight:600;color:var(--text2);margin-bottom:8px}
+.tf-cb-options{display:flex;gap:6px;flex-wrap:wrap}
+.tf-cb-option{display:flex;align-items:center;gap:5px;cursor:pointer;padding:4px 10px;border:1px solid var(--border);border-radius:20px;background:var(--surface);font-size:12px;color:var(--text);transition:all .15s;user-select:none}
+.tf-cb-option:hover{border-color:var(--border2)}
+.tf-cb-option input[type=radio]{width:13px;height:13px;accent-color:var(--accent);cursor:pointer;flex-shrink:0}
+.tf-cb-option.sel-correct{border-color:#16a34a;background:#dcfce7;color:#15803d;font-weight:500}
+.tf-cb-option.sel-partial{border-color:#b45309;background:#fef3c7;color:#92400e;font-weight:500}
+.tf-cb-option.sel-notcorrect{border-color:#dc2626;background:#fee2e2;color:#b91c1c;font-weight:500}
+.tf-cb-option.sel-na{border-color:var(--border2);background:var(--surface2);color:var(--text2);font-weight:500}
+.btn{padding:8px 16px;border-radius:var(--radius);border:1px solid var(--border2);font-size:13px;font-weight:500;font-family:inherit;cursor:pointer;background:var(--surface);color:var(--text);display:inline-flex;align-items:center;gap:6px;transition:background .15s,transform .1s}
+.btn:hover{background:var(--surface2)}.btn:active{transform:scale(.98)}.btn svg{width:14px;height:14px}
+.btn-primary{background:var(--accent);color:#fff;border-color:var(--accent);padding:10px 24px;font-size:14px}
+.btn-primary:hover{background:var(--accent2);border-color:var(--accent2)}
+.btn-danger{color:var(--red);border-color:#fca5a5}.btn-danger:hover{background:var(--red-bg)}
+.btn-sm{padding:4px 10px;font-size:12px}
+.form-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px;padding-top:20px;border-top:1px solid var(--border)}
+.badge{display:inline-flex;align-items:center;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:500}
+.badge-green{background:var(--green-bg);color:var(--green)}.badge-red{background:var(--red-bg);color:var(--red)}
+.badge-amber{background:var(--amber-bg);color:var(--amber)}.badge-blue{background:var(--blue-bg);color:var(--blue)}
+.badge-gray{background:var(--surface2);color:var(--text2)}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{padding:9px 12px;text-align:left;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;color:var(--text3);background:var(--surface2);border-bottom:1px solid var(--border)}
+td{padding:9px 12px;border-bottom:1px solid var(--border);color:var(--text);vertical-align:middle}
+tr:hover td{background:var(--surface2)}tr:last-child td{border-bottom:none}
+.filter-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+.filter-row input,.filter-row select{padding:7px 11px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:inherit;background:var(--surface);color:var(--text);appearance:none}
+.filter-row input{flex:1;min-width:160px}
+.filter-row select{background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2712%27 height=%2712%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%239099aa%27 stroke-width=%272.5%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Cpolyline points=%276 9 12 15 18 9%27/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center;padding-right:28px}
+.empty{text-align:center;padding:40px 20px;color:var(--text3)}.empty svg{width:36px;height:36px;margin-bottom:10px;opacity:.4}
+.admin-list{display:flex;flex-direction:column;gap:6px;margin-bottom:10px}
+.admin-item{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:13.5px;background:var(--surface2)}
+.admin-add-row{display:flex;gap:8px}
+.admin-add-row input{flex:1;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius);font-size:13px;font-family:inherit;background:var(--surface);color:var(--text)}
+#toast{position:fixed;bottom:28px;right:28px;background:#0f2d4a;color:#fff;padding:11px 20px;border-radius:var(--radius);font-size:13px;font-weight:500;box-shadow:var(--shadow-md);opacity:0;transform:translateY(8px);transition:opacity .25s,transform .25s;pointer-events:none;z-index:9999;max-width:340px}
+#toast.show{opacity:1;transform:translateY(0)}#toast.error{background:#991b1b}
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:200;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:var(--surface);border-radius:var(--radius-lg);border:1px solid var(--border);padding:24px;width:100%;max-width:620px;box-shadow:var(--shadow-md);max-height:90vh;overflow-y:auto}
+.modal h3{font-size:16px;font-weight:600;margin-bottom:16px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:20px;padding-top:16px;border-top:1px solid var(--border)}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px}
+.detail-row{font-size:13px}.detail-label{color:var(--text3);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.detail-val{color:var(--text);font-weight:500}
+.detail-section-title{grid-column:1/-1;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--text3);margin-top:12px;padding-top:12px;border-top:1px solid var(--border)}
+::-webkit-scrollbar{width:6px;height:6px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+/* LOGIN */
+#login-screen{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px}
+.login-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:40px 36px;width:100%;max-width:400px;box-shadow:var(--shadow-md)}
+.login-logo{width:52px;height:52px;background:linear-gradient(135deg,#22c55e,#16a34a);border-radius:13px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;box-shadow:0 2px 8px rgba(34,197,94,.3)}
+.login-logo svg{width:30px;height:30px}
+.login-title{text-align:center;font-size:22px;font-weight:800;margin-bottom:4px}
+.login-sub{text-align:center;font-size:13px;color:var(--text3);margin-bottom:28px}
+.login-field{display:flex;flex-direction:column;gap:5px;margin-bottom:14px}
+.login-field label{font-size:12px;font-weight:500;color:var(--text2)}
+.login-field input{width:100%;padding:9px 12px;border:1px solid var(--border);border-radius:var(--radius);font-size:14px;font-family:inherit;background:var(--surface);color:var(--text);transition:border-color .15s}
+.login-field input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,45,74,.1)}
+.login-btn{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;margin-top:6px;transition:background .15s;display:flex;align-items:center;justify-content:center;gap:8px}
+.login-btn:hover{background:var(--accent2)}
+.login-btn:disabled{opacity:.6;cursor:not-allowed}
+.login-error{color:var(--red);font-size:13px;text-align:center;margin-top:10px;min-height:18px}
+#login-screen.hidden{display:none}
+/* LOADING OVERLAY */
+#loading-overlay{position:fixed;inset:0;background:rgba(255,255,255,.85);z-index:8000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+#loading-overlay.hidden{display:none}
+.spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- LOADING OVERLAY -->
+<div id="loading-overlay">
+  <div class="spinner"></div>
+  <div style="font-size:13px;color:var(--text2)">Loading L1 QC Tracker…</div>
+</div>
+
+<!-- LOGIN SCREEN -->
+<div id="login-screen" class="hidden">
+  <div class="login-card">
+    <div class="login-logo">
+      <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="9" cy="9" r="6" stroke="#fff" stroke-width="2"/>
+        <polyline points="6,9 8.5,11.5 13,6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <line x1="14" y1="14" x2="19" y2="19" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="login-title">L1 <span style="color:#22c55e">QC</span> Tracker</div>
+    <div class="login-sub">Service Desk Quality Check — Sign in to continue</div>
+    <div class="login-field">
+      <label>Email Address</label>
+      <input type="email" id="login-email" placeholder="your@email.com" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <div class="login-field">
+      <label>Password</label>
+      <input type="password" id="login-password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')doLogin()">
+    </div>
+    <button class="login-btn" id="login-btn" onclick="doLogin()">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+      Sign In
+    </button>
+    <div class="login-error" id="login-error"></div>
+  </div>
+</div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-logo">
+    <svg viewBox="0 0 22 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="9" cy="9" r="6" stroke="#fff" stroke-width="2"/>
+      <polyline points="6,9 8.5,11.5 13,6.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      <line x1="14" y1="14" x2="19" y2="19" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <div class="topbar-center">
+    <span class="topbar-main-title">L1 <span style="color:#22c55e">QC</span> Tracker</span>
+    <span class="topbar-sub">Service Desk Quality Check</span>
+  </div>
+  <div class="topbar-right">
+    <span class="topbar-count" id="topbar-count"></span>
+    <div id="topbar-user" style="display:none;align-items:center;gap:10px">
+      <span id="topbar-username" style="font-size:12px;opacity:.7"></span>
+      <button class="logout-btn" onclick="doLogout()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('qc',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+    New QC Entry
+  </button>
+  <button class="tab" onclick="switchTab('records',this)">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="3"/></svg>
+    Records
+  </button>
+  <button class="tab" id="admin-tab-btn" onclick="switchTab('admin',this)" style="display:none">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+    Admin
+  </button>
+</div>
+
+<div class="main">
+
+  <!-- QC FORM -->
+  <div id="view-qc" class="view active">
+    <div class="score-card">
+      <div>
+        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;opacity:.6;margin-bottom:6px">L1 QC Tracker</div>
+        <div class="score-main" id="score-total">0</div>
+        <div class="score-label">Total QC Score</div>
+      </div>
+      <div class="score-max">Max: <strong>20 pts</strong></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Dates &amp; Ticket Information
+      </div>
+      <div class="grid-2" style="margin-bottom:14px">
+        <div class="field"><label>Date Triaged / Handled <span class="req">*</span></label><input type="date" id="date-triaged"></div>
+        <div class="field"><label>Date Quality Checked <span class="req">*</span></label><input type="date" id="date-qc"></div>
+      </div>
+      <div class="grid-3">
+        <div class="field"><label>Ticket Number <span class="req">*</span></label><input type="text" id="ticket-number" placeholder="e.g. INC0012345" autocomplete="off"></div>
+        <div class="field"><label>L1 Analyst <span class="req">*</span></label><select id="l1-person"><option value="">Select analyst…</option></select></div>
+        <div class="field"><label>QC Done By <span class="req">*</span></label><select id="qc-done-by"><option value="">Select reviewer…</option></select></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        QC Evaluation
+      </div>
+      <div class="grid-2" style="gap:16px">
+        <div class="cb-group">
+          <div class="cb-group-label">Correct Ticket Type Selected? <span class="req">*</span></div>
+          <div class="cb-options">
+            <label class="cb-option"><input type="radio" name="ticket-type" value="Yes" onchange="updateScore()"> Yes</label>
+            <label class="cb-option"><input type="radio" name="ticket-type" value="No" onchange="updateScore()"> No</label>
+          </div>
+        </div>
+        <div class="cb-group">
+          <div class="cb-group-label">Has the ticket been triaged properly? <span class="req">*</span></div>
+          <div class="cb-options">
+            <label class="cb-option"><input type="radio" name="triage" value="Yes" onchange="updateScore()"> Yes</label>
+            <label class="cb-option"><input type="radio" name="triage" value="Partially Correct" onchange="updateScore()"> Partially Correct</label>
+            <label class="cb-option"><input type="radio" name="triage" value="No" onchange="updateScore()"> No</label>
+          </div>
+        </div>
+        <div class="cb-group">
+          <div class="cb-group-label">Correct Severity Assigned? <span class="req">*</span></div>
+          <div class="cb-options">
+            <label class="cb-option"><input type="radio" name="severity" value="Yes" onchange="updateScore()"> Yes</label>
+            <label class="cb-option"><input type="radio" name="severity" value="No" onchange="updateScore()"> No</label>
+          </div>
+        </div>
+        <div class="cb-group">
+          <div class="cb-group-label">Assigned to Right Person / Team? <span class="req">*</span></div>
+          <div class="cb-options">
+            <label class="cb-option"><input type="radio" name="assigned" value="Yes" onchange="updateScore()"> Yes</label>
+            <label class="cb-option"><input type="radio" name="assigned" value="Partially" onchange="updateScore()"> Partially</label>
+            <label class="cb-option"><input type="radio" name="assigned" value="No" onchange="updateScore()"> No</label>
+          </div>
+        </div>
+        <div class="cb-group">
+          <div class="cb-group-label">Has a professional / proper initial response been sent to the reporter? <span class="req">*</span></div>
+          <div class="cb-options">
+            <label class="cb-option"><input type="radio" name="initial-response" value="Yes" onchange="updateScore()"> Yes</label>
+            <label class="cb-option"><input type="radio" name="initial-response" value="Partially" onchange="updateScore()"> Partially</label>
+            <label class="cb-option"><input type="radio" name="initial-response" value="No" onchange="updateScore()"> No</label>
+          </div>
+        </div>
+        <div class="cb-group">
+          <div class="cb-group-label">Has a proper and complete 'Internal Comment' been added for the assignee? <span class="req">*</span></div>
+          <div class="cb-options">
+            <label class="cb-option"><input type="radio" name="internal-comment" value="Yes" onchange="updateScore()"> Yes</label>
+            <label class="cb-option"><input type="radio" name="internal-comment" value="Partially" onchange="updateScore()"> Partially</label>
+            <label class="cb-option"><input type="radio" name="internal-comment" value="No" onchange="updateScore()"> No</label>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        Ticket Field Quality Check
+        <span style="font-size:11px;color:var(--text3);font-weight:400">&nbsp;— Correct=1pt, Partially=0.5pt</span>
+      </div>
+      <div class="grid-fields" id="ticket-fields-grid"></div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        QC Notes
+      </div>
+      <div class="field">
+        <label>Additional QC Comments / Feedback for the L1 Analyst</label>
+        <textarea id="qc-notes" rows="3" style="width:100%;padding:8px 11px;border:1px solid var(--border);border-radius:var(--radius);font-size:13.5px;font-family:inherit;background:var(--surface);color:var(--text);resize:vertical" placeholder="Any feedback, observations, or coaching notes…"></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn" onclick="resetForm()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.27"/></svg>
+        Reset Form
+      </button>
+      <button class="btn btn-primary" id="submit-btn" onclick="submitQC()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        QC Complete — Save Entry
+      </button>
+    </div>
+  </div>
+
+  <!-- RECORDS -->
+  <div id="view-records" class="view">
+    <div class="section">
+      <div class="filter-row">
+        <input type="text" id="filter-search" placeholder="Search ticket # or analyst…" oninput="renderRecords()">
+        <select id="filter-person" onchange="renderRecords()"><option value="">All analysts</option></select>
+        <button class="btn" onclick="exportCSV()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>QC Date</th><th>Triaged Date</th><th>Ticket #</th><th>L1 Analyst</th>
+              <th>QC Done By</th><th>Ticket Type</th><th>Triage OK</th><th>Severity</th>
+              <th>Assigned</th><th>Init. Response</th><th>Internal Comment</th><th>Score</th>
+              <th style="width:80px">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="records-tbody"></tbody>
+        </table>
+        <div id="records-empty" class="empty" style="display:none">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:block;margin:0 auto 10px"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          No records yet. Submit your first QC entry.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="view-admin" class="view">
+    <!-- User Accounts -->
+    <div class="section" style="margin-bottom:16px">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+        User Accounts (Admin Only)
+      </div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:14px">Add users here — they will receive an email to set their own password via Firebase. You can also reset passwords.</p>
+      <div id="users-list" style="display:flex;flex-direction:column;gap:6px;margin-bottom:12px"></div>
+      <div style="display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end">
+        <div class="field"><label>Full Name</label><input type="text" id="new-user-name" placeholder="Full name"></div>
+        <div class="field"><label>Email</label><input type="email" id="new-user-email" placeholder="email@company.com"></div>
+        <button class="btn btn-primary btn-sm" onclick="addUser()" style="height:37px">Add User</button>
+      </div>
+    </div>
+    <div class="grid-2" style="margin-bottom:16px">
+      <div class="section">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          L1 Analysts
+        </div>
+        <div class="admin-list" id="agents-list"></div>
+        <div class="admin-add-row">
+          <input type="text" id="new-agent" placeholder="Analyst full name" onkeydown="if(event.key==='Enter')addAgent()">
+          <button class="btn btn-primary btn-sm" onclick="addAgent()">Add</button>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-title">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          QC Reviewers
+        </div>
+        <div class="admin-list" id="qc-reviewers-list"></div>
+        <div class="admin-add-row">
+          <input type="text" id="new-qc-reviewer" placeholder="Reviewer full name" onkeydown="if(event.key==='Enter')addQcReviewer()">
+          <button class="btn btn-primary btn-sm" onclick="addQcReviewer()">Add</button>
+        </div>
+      </div>
+    </div>
+    <div class="section">
+      <div class="section-title">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+        Data Management
+      </div>
+      <p style="font-size:13px;color:var(--text2);margin-bottom:12px">All records are stored in Firebase Firestore — shared across all users in real time.</p>
+      <div style="display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+        <span id="storage-info" style="font-size:13px;color:var(--text2)"></span>
+        <button class="btn btn-danger" onclick="confirmClearAll()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:14px;height:14px"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+          Clear All Records
+        </button>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /main -->
+
+<div id="toast"></div>
+
+<div class="modal-overlay" id="modal-detail">
+  <div class="modal">
+    <h3>QC Entry Detail</h3>
+    <div id="modal-detail-body"></div>
+    <div class="modal-actions"><button class="btn" onclick="closeModal('modal-detail')">Close</button></div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-confirm">
+  <div class="modal" style="max-width:420px">
+    <h3 id="confirm-title">Confirm</h3>
+    <p id="confirm-msg" style="color:var(--text2);font-size:13.5px;line-height:1.6"></p>
+    <div class="modal-actions">
+      <button class="btn" onclick="closeModal('modal-confirm')">Cancel</button>
+      <button class="btn btn-danger" id="confirm-ok-btn">Confirm</button>
+    </div>
+  </div>
+</div>
+
+<!-- FIREBASE SDKs -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged, createUserWithEmailAndPassword, sendPasswordResetEmail, deleteUser as fbDeleteUser } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, setDoc, onSnapshot, query, orderBy, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCZUDcbIIfjKEVBmrACFh1S2R6BuRGFa9M",
+  authDomain: "l1-qc-tracker.firebaseapp.com",
+  projectId: "l1-qc-tracker",
+  storageBucket: "l1-qc-tracker.firebasestorage.app",
+  messagingSenderId: "788092503394",
+  appId: "1:788092503394:web:7cde0e17e6f0f264e8983b"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// ── CONSTANTS ────────────────────────────────────────────────────────────────
+const ADMIN_EMAILS = ["mohan@databp.com","admin@qctracker.com","mohan.online1011@gmail.com"];
+const TICKET_FIELDS = ["Sprint","Tenant","Component","L1 Category","L1 Subcategory","L1 Problem Description","L1 Root Cause Category","L1 Root Cause Subcategory","L1 Impact","L1 Point of Failure"];
+const TF_OPTIONS = [{val:"Correct",cls:"sel-correct",pts:1},{val:"Not Correct",cls:"sel-notcorrect",pts:0},{val:"Partially Correct",cls:"sel-partial",pts:0.5},{val:"N/A",cls:"sel-na",pts:0}];
+const SCORE_MAP = {"ticket-type":{Yes:1,No:0},"triage":{Yes:5,"Partially Correct":3,No:0},"severity":{Yes:1,No:0},"assigned":{Yes:1,Partially:0.5,No:0},"initial-response":{Yes:1,Partially:0.5,No:0},"internal-comment":{Yes:1,Partially:0.5,No:0}};
+const ACTUAL_MAX = 10 + TICKET_FIELDS.length;
+
+let currentUser = null;
+let allRecords = [];
+let appState = {agents:["Brady","Tim","Mohan"],qcReviewers:["Mohan","PK","Nikki"]};
+let unsubRecords = null;
+
+function isAdmin(email){ return ADMIN_EMAILS.includes((email||"").toLowerCase().trim()); }
+
+// ── AUTH STATE ───────────────────────────────────────────────────────────────
+onAuthStateChanged(auth, async user => {
+  hideLoading();
+  if(user){
+    currentUser = user;
+    document.getElementById("login-screen").classList.add("hidden");
+    showTopbarUser(user.displayName || user.email);
+    applyAdminVisibility(user.email);
+    await loadAppState();
+    subscribeRecords();
+    initForm();
+  } else {
+    currentUser = null;
+    if(unsubRecords){ unsubRecords(); unsubRecords=null; }
+    document.getElementById("login-screen").classList.remove("hidden");
+    document.getElementById("topbar-user").style.display="none";
+    const adminTab = document.getElementById("admin-tab-btn");
+    if(adminTab) adminTab.style.display="none";
+  }
+});
+
+function hideLoading(){ document.getElementById("loading-overlay").classList.add("hidden"); }
+
+// ── LOGIN / LOGOUT ───────────────────────────────────────────────────────────
+window.doLogin = async function(){
+  const email = document.getElementById("login-email").value.trim();
+  const password = document.getElementById("login-password").value;
+  const errEl = document.getElementById("login-error");
+  const btn = document.getElementById("login-btn");
+  errEl.textContent="";
+  if(!email||!password){ errEl.textContent="Please enter your email and password."; return; }
+  btn.disabled=true; btn.textContent="Signing in…";
+  try{
+    await signInWithEmailAndPassword(auth, email, password);
+    document.getElementById("login-email").value="";
+    document.getElementById("login-password").value="";
+  } catch(e){
+    errEl.textContent = e.code==="auth/invalid-credential"||e.code==="auth/wrong-password"||e.code==="auth/user-not-found"
+      ? "Invalid email or password. Please try again."
+      : "Sign in failed: "+e.message;
+  } finally { btn.disabled=false; btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg> Sign In'; }
+};
+
+window.doLogout = async function(){
+  await signOut(auth);
+  allRecords=[];
+  document.getElementById("records-tbody").innerHTML="";
+};
+
+// ── TOPBAR ───────────────────────────────────────────────────────────────────
+function showTopbarUser(name){
+  const el=document.getElementById("topbar-user");
+  if(el) el.style.display="flex";
+  const nm=document.getElementById("topbar-username");
+  if(nm) nm.textContent=name;
+}
+
+function applyAdminVisibility(email){
+  const adminTab=document.getElementById("admin-tab-btn");
+  if(!adminTab) return;
+  adminTab.style.display = isAdmin(email) ? "flex" : "none";
+}
+
+// ── APP STATE (agents, reviewers) from Firestore ─────────────────────────────
+async function loadAppState(){
+  try{
+    const snap = await getDocs(collection(db,"appState"));
+    snap.forEach(d=>{ appState={...appState,...d.data()}; });
+  }catch(e){}
+  renderAgentDropdown(); renderQcReviewerDropdown();
+  renderAdminAgents(); renderAdminQcReviewers(); renderUsersList();
+}
+
+async function saveAppState(){
+  try{ await setDoc(doc(db,"appState","config"), appState); }catch(e){ toast("Error saving settings",true); }
+}
+
+// ── RECORDS (real-time) ──────────────────────────────────────────────────────
+function subscribeRecords(){
+  try{
+    const q = query(collection(db,"records"), orderBy("createdAt","desc"));
+    unsubRecords = onSnapshot(q, snap=>{
+      allRecords=[];
+      snap.forEach(d=>{ allRecords.push({id:d.id,...d.data()}); });
+      renderRecords();
+      updateCount();
+      updateStorageInfo();
+    });
+  }catch(e){ toast("Error loading records",true); }
+}
+
+// ── INIT FORM ────────────────────────────────────────────────────────────────
+function initForm(){
+  const today=new Date().toISOString().split("T")[0];
+  document.getElementById("date-triaged").value=today;
+  document.getElementById("date-qc").value=today;
+  renderTicketFields();
+  document.querySelectorAll(".cb-option input[type=radio]").forEach(r=>{
+    r.addEventListener("change",()=>highlightCbOptions(r.name));
+  });
+}
+
+function renderAgentDropdown(){
+  const sel=document.getElementById("l1-person");
+  const fp=document.getElementById("filter-person");
+  if(!sel) return;
+  sel.innerHTML='<option value="">Select analyst…</option>';
+  fp.innerHTML='<option value="">All analysts</option>';
+  (appState.agents||[]).forEach(a=>{
+    [sel,fp].forEach(s=>{ const o=document.createElement("option"); o.value=o.textContent=a; s.appendChild(o); });
+  });
+}
+
+function renderQcReviewerDropdown(){
+  const sel=document.getElementById("qc-done-by");
+  if(!sel) return;
+  sel.innerHTML='<option value="">Select reviewer…</option>';
+  (appState.qcReviewers||[]).forEach(r=>{ const o=document.createElement("option"); o.value=o.textContent=r; sel.appendChild(o); });
+}
+
+function renderTicketFields(){
+  const grid=document.getElementById("ticket-fields-grid");
+  if(!grid) return;
+  grid.innerHTML="";
+  TICKET_FIELDS.forEach(f=>{
+    const name="tf_"+f.replace(/\W+/g,"_");
+    const card=document.createElement("div"); card.className="tf-card";
+    card.innerHTML=`<div class="tf-card-label">${f}</div><div class="tf-cb-options" id="${name}_opts"></div>`;
+    const opts=card.querySelector(`#${name}_opts`);
+    TF_OPTIONS.forEach(opt=>{
+      const lbl=document.createElement("label"); lbl.className="tf-cb-option";
+      lbl.innerHTML=`<input type="radio" name="${name}" value="${opt.val}" onchange="updateScore();highlightTfOption('${name}')"> ${opt.val}`;
+      opts.appendChild(lbl);
+    });
+    grid.appendChild(card);
+  });
+}
+
+function highlightCbOptions(name){
+  document.querySelectorAll(`.cb-option input[name="${name}"]`).forEach(r=>{
+    r.closest(".cb-option").classList.toggle("selected",r.checked);
+  });
+}
+
+window.highlightTfOption = function(name){
+  document.querySelectorAll(`input[name="${name}"]`).forEach(r=>{
+    const lbl=r.closest(".tf-cb-option"); lbl.className="tf-cb-option";
+    if(r.checked){ const opt=TF_OPTIONS.find(o=>o.val===r.value); if(opt) lbl.classList.add(opt.cls); }
+  });
+};
+
+window.updateScore = function(){
+  let total=0;
+  ["ticket-type","triage","severity","assigned","initial-response","internal-comment"].forEach(n=>{
+    const el=document.querySelector(`input[name="${n}"]:checked`);
+    if(el) total+=(SCORE_MAP[n][el.value]||0);
+  });
+  TICKET_FIELDS.forEach(f=>{
+    const name="tf_"+f.replace(/\W+/g,"_");
+    const el=document.querySelector(`input[name="${name}"]:checked`);
+    if(el){ const opt=TF_OPTIONS.find(o=>o.val===el.value); if(opt) total+=opt.pts; }
+  });
+  document.getElementById("score-total").textContent=total%1===0?total:total.toFixed(1);
+};
+
+function getRadioVal(name){ const el=document.querySelector(`input[name="${name}"]:checked`); return el?el.value:""; }
+
+function calcScore(r){
+  let total=0;
+  ["ticket-type","triage","severity","assigned","initial-response","internal-comment"].forEach(n=>{
+    const val=r.qc[n]; if(val!==undefined&&SCORE_MAP[n][val]!==undefined) total+=SCORE_MAP[n][val];
+  });
+  TICKET_FIELDS.forEach(f=>{ const val=r.tf[f]; if(val){ const opt=TF_OPTIONS.find(o=>o.val===val); if(opt) total+=opt.pts; } });
+  return total;
+}
+
+// ── SUBMIT ───────────────────────────────────────────────────────────────────
+window.submitQC = async function(){
+  const ticketNumber=document.getElementById("ticket-number").value.trim();
+  const l1Person=document.getElementById("l1-person").value;
+  const qcDoneBy=document.getElementById("qc-done-by").value;
+  const dateTriaged=document.getElementById("date-triaged").value;
+  const dateQC=document.getElementById("date-qc").value;
+  if(!ticketNumber||!l1Person||!qcDoneBy||!dateTriaged||!dateQC){ toast("Please fill in all required fields (marked with *)","error"); return; }
+  const qc={"ticket-type":getRadioVal("ticket-type"),triage:getRadioVal("triage"),severity:getRadioVal("severity"),assigned:getRadioVal("assigned"),"initial-response":getRadioVal("initial-response"),"internal-comment":getRadioVal("internal-comment")};
+  const tf={}; TICKET_FIELDS.forEach(f=>{ tf[f]=getRadioVal("tf_"+f.replace(/\W+/g,"_")); });
+  const record={ticketNumber,l1Person,qcDoneBy,dateTriaged,dateQC,qc,tf,qcNotes:document.getElementById("qc-notes").value,createdBy:currentUser.email,createdAt:new Date().toISOString()};
+  record.score=calcScore(record);
+  const btn=document.getElementById("submit-btn");
+  btn.disabled=true; btn.textContent="Saving…";
+  try{
+    await addDoc(collection(db,"records"),record);
+    toast(`QC entry for ${ticketNumber} saved — Score: ${record.score%1===0?record.score:record.score.toFixed(1)} pts ✓`);
+    resetForm();
+  }catch(e){ toast("Error saving record: "+e.message,true); }
+  finally{ btn.disabled=false; btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg> QC Complete — Save Entry'; }
+};
+
+window.resetForm = function(){
+  const today=new Date().toISOString().split("T")[0];
+  ["ticket-number","l1-person","qc-done-by","qc-notes"].forEach(id=>{ const el=document.getElementById(id); if(el) el.value=""; });
+  document.getElementById("date-triaged").value=today;
+  document.getElementById("date-qc").value=today;
+  document.querySelectorAll("input[type=radio]").forEach(r=>{ r.checked=false; });
+  document.querySelectorAll(".cb-option").forEach(el=>el.classList.remove("selected"));
+  document.querySelectorAll(".tf-cb-option").forEach(el=>{ el.className="tf-cb-option"; });
+  updateScore();
+};
+
+// ── RECORDS TABLE ────────────────────────────────────────────────────────────
+window.renderRecords = function(){
+  const search=(document.getElementById("filter-search")?.value||"").toLowerCase();
+  const person=document.getElementById("filter-person")?.value||"";
+  const filtered=allRecords.filter(r=>(!search||r.ticketNumber.toLowerCase().includes(search)||r.l1Person.toLowerCase().includes(search))&&(!person||r.l1Person===person));
+  const tbody=document.getElementById("records-tbody");
+  const empty=document.getElementById("records-empty");
+  tbody.innerHTML="";
+  empty.style.display=filtered.length?"none":"block";
+  filtered.forEach(r=>{
+    const score=r.score!==undefined?r.score:calcScore(r);
+    const pct=Math.round((score/ACTUAL_MAX)*100);
+    const sc=pct>=80?"badge-green":pct>=50?"badge-amber":"badge-red";
+    const canDelete=isAdmin(currentUser?.email);
+    const tr=document.createElement("tr");
+    tr.innerHTML=`
+      <td>${r.dateQC||"—"}</td><td>${r.dateTriaged||"—"}</td>
+      <td><strong>${r.ticketNumber}</strong></td><td>${r.l1Person}</td>
+      <td>${r.qcDoneBy||"—"}</td>
+      <td>${yesNoBadge(r.qc?.["ticket-type"])}</td>
+      <td>${triageBadge(r.qc?.triage)}</td>
+      <td>${yesNoBadge(r.qc?.severity)}</td>
+      <td>${assignedBadge(r.qc?.assigned)}</td>
+      <td>${assignedBadge(r.qc?.["initial-response"])}</td>
+      <td>${assignedBadge(r.qc?.["internal-comment"])}</td>
+      <td><span class="badge ${sc}">${score%1===0?score:score.toFixed(1)} / ${ACTUAL_MAX}</span></td>
+      <td style="white-space:nowrap">
+        <button class="btn btn-sm" onclick="viewRecord('${r.id}')" title="View" style="margin-right:4px">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        ${canDelete?`<button class="btn btn-danger btn-sm" onclick="deleteRecord('${r.id}')" title="Delete"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:13px;height:13px"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg></button>`:""}
+      </td>`;
+    tbody.appendChild(tr);
+  });
+};
+
+function yesNoBadge(v){ if(v==="Yes") return'<span class="badge badge-green">Yes</span>'; if(v==="No") return'<span class="badge badge-red">No</span>'; return'<span style="color:var(--text3)">—</span>'; }
+function triageBadge(v){ if(v==="Yes") return'<span class="badge badge-green">Yes</span>'; if(v==="Partially Correct") return'<span class="badge badge-amber">Partial</span>'; if(v==="No") return'<span class="badge badge-red">No</span>'; return'<span style="color:var(--text3)">—</span>'; }
+function assignedBadge(v){ if(v==="Yes") return'<span class="badge badge-green">Yes</span>'; if(v==="Partially") return'<span class="badge badge-amber">Partially</span>'; if(v==="No") return'<span class="badge badge-red">No</span>'; return'<span style="color:var(--text3)">—</span>'; }
+
+window.viewRecord = function(id){
+  const r=allRecords.find(x=>x.id===id); if(!r) return;
+  const score=r.score!==undefined?r.score:calcScore(r);
+  let html=`<div style="background:var(--surface2);border-radius:var(--radius);padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;justify-content:space-between"><div><div style="font-size:28px;font-weight:700;color:var(--accent)">${score%1===0?score:score.toFixed(1)}</div><div style="font-size:12px;color:var(--text3)">Total Score</div></div><div style="font-size:13px;color:var(--text2)">Out of ${ACTUAL_MAX} pts</div></div>`;
+  html+='<div class="detail-grid">';
+  [["Ticket #",r.ticketNumber],["L1 Analyst",r.l1Person],["QC Done By",r.qcDoneBy||"—"],["Date Triaged",r.dateTriaged],["Date QC",r.dateQC],["Correct Ticket Type",r.qc?.["ticket-type"]||"—"],["Triaged Properly",r.qc?.triage||"—"],["Correct Severity",r.qc?.severity||"—"],["Assigned Correctly",r.qc?.assigned||"—"],["Initial Response",r.qc?.["initial-response"]||"—"],["Internal Comment",r.qc?.["internal-comment"]||"—"]].forEach(([k,v])=>{ html+=`<div class="detail-row"><div class="detail-label">${k}</div><div class="detail-val">${v}</div></div>`; });
+  html+='<div class="detail-section-title">Ticket Field QC</div>';
+  TICKET_FIELDS.forEach(f=>{ html+=`<div class="detail-row"><div class="detail-label">${f}</div><div class="detail-val">${r.tf?.[f]||"—"}</div></div>`; });
+  if(r.qcNotes) html+=`<div class="detail-row" style="grid-column:1/-1"><div class="detail-label">QC Notes</div><div class="detail-val" style="white-space:pre-wrap">${r.qcNotes}</div></div>`;
+  html+='</div>';
+  document.getElementById("modal-detail-body").innerHTML=html;
+  document.getElementById("modal-detail").classList.add("open");
+};
+
+window.deleteRecord = async function(id){
+  if(!isAdmin(currentUser?.email)){ toast("Access Restricted — Admins only.",true); return; }
+  showConfirm("Delete Record","Are you sure you want to permanently delete this QC record?", async ()=>{
+    try{ await deleteDoc(doc(db,"records",id)); toast("Record deleted."); }
+    catch(e){ toast("Error deleting record.",true); }
+  });
+};
+
+// ── ADMIN — AGENTS & REVIEWERS ───────────────────────────────────────────────
+function renderAdminAgents(){
+  const list=document.getElementById("agents-list"); if(!list) return;
+  list.innerHTML="";
+  if(!appState.agents?.length){ list.innerHTML='<div style="font-size:13px;color:var(--text3)">No analysts added yet.</div>'; return; }
+  appState.agents.forEach((a,i)=>{ const d=document.createElement("div"); d.className="admin-item"; d.innerHTML=`<span>${a}</span><button class="btn btn-danger btn-sm" onclick="removeAgent(${i})">Remove</button>`; list.appendChild(d); });
+}
+function renderAdminQcReviewers(){
+  const list=document.getElementById("qc-reviewers-list"); if(!list) return;
+  list.innerHTML="";
+  if(!appState.qcReviewers?.length){ list.innerHTML='<div style="font-size:13px;color:var(--text3)">No reviewers added yet.</div>'; return; }
+  appState.qcReviewers.forEach((r,i)=>{ const d=document.createElement("div"); d.className="admin-item"; d.innerHTML=`<span>${r}</span><button class="btn btn-danger btn-sm" onclick="removeQcReviewer(${i})">Remove</button>`; list.appendChild(d); });
+}
+window.addAgent=async function(){ const v=document.getElementById("new-agent").value.trim(); if(!v||appState.agents?.includes(v)){if(!v)return;toast("Analyst already exists.",true);return;} appState.agents=[...(appState.agents||[]),v]; document.getElementById("new-agent").value=""; await saveAppState(); renderAgentDropdown(); renderAdminAgents(); toast(`Analyst "${v}" added.`); };
+window.removeAgent=async function(i){ const name=appState.agents[i]; showConfirm("Remove Analyst",`Remove "${name}" from the analyst list?`,async()=>{ appState.agents.splice(i,1); await saveAppState(); renderAgentDropdown(); renderAdminAgents(); }); };
+window.addQcReviewer=async function(){ const v=document.getElementById("new-qc-reviewer").value.trim(); if(!v||appState.qcReviewers?.includes(v)){if(!v)return;toast("Reviewer already exists.",true);return;} appState.qcReviewers=[...(appState.qcReviewers||[]),v]; document.getElementById("new-qc-reviewer").value=""; await saveAppState(); renderQcReviewerDropdown(); renderAdminQcReviewers(); toast(`Reviewer "${v}" added.`); };
+window.removeQcReviewer=async function(i){ const name=appState.qcReviewers[i]; showConfirm("Remove Reviewer",`Remove "${name}"?`,async()=>{ appState.qcReviewers.splice(i,1); await saveAppState(); renderQcReviewerDropdown(); renderAdminQcReviewers(); }); };
+
+// ── ADMIN — USER MANAGEMENT (Firebase Auth) ───────────────────────────────────
+async function renderUsersList(){
+  const list=document.getElementById("users-list"); if(!list) return;
+  list.innerHTML='<div style="font-size:13px;color:var(--text3)">User management: Add a user below and they will receive a password reset email to set their own password.</div>';
+}
+window.addUser=async function(){
+  const name=document.getElementById("new-user-name").value.trim();
+  const email=document.getElementById("new-user-email").value.trim().toLowerCase();
+  if(!name||!email){ toast("Please enter name and email.",true); return; }
+  try{
+    await sendPasswordResetEmail(auth,email);
+    // Save display name mapping in Firestore
+    await setDoc(doc(db,"userProfiles",email),{name,email,createdAt:new Date().toISOString()});
+    document.getElementById("new-user-name").value="";
+    document.getElementById("new-user-email").value="";
+    toast(`Password setup email sent to ${email}. They must use "Forgot Password" on the login screen.`);
+    // Refresh list
+    await loadUserProfiles();
+  }catch(e){ toast("Error: "+e.message,true); }
+};
+
+async function loadUserProfiles(){
+  const list=document.getElementById("users-list"); if(!list) return;
+  try{
+    const snap=await getDocs(collection(db,"userProfiles"));
+    list.innerHTML="";
+    if(snap.empty){ list.innerHTML='<div style="font-size:13px;color:var(--text3)">No users added yet. Add one below.</div>'; return; }
+    snap.forEach(d=>{
+      const u=d.data();
+      const div=document.createElement("div"); div.className="admin-item";
+      div.innerHTML=`<span><strong>${u.name}</strong> &nbsp;<span style="color:var(--text3);font-size:12px">${u.email}</span></span>
+        <div style="display:flex;gap:6px">
+          <button class="btn btn-sm" onclick="resetUserPassword('${u.email}')">Send Password Reset</button>
+          <button class="btn btn-danger btn-sm" onclick="removeUserProfile('${u.email}')">Remove</button>
+        </div>`;
+      list.appendChild(div);
+    });
+  }catch(e){}
+}
+
+window.resetUserPassword=async function(email){
+  try{ await sendPasswordResetEmail(auth,email); toast(`Password reset email sent to ${email}.`); }
+  catch(e){ toast("Error: "+e.message,true); }
+};
+window.removeUserProfile=async function(email){
+  showConfirm("Remove User",`Remove ${email} from the user list? (This does not delete their Firebase login — contact your Firebase console for that.)`,async()=>{
+    try{ await deleteDoc(doc(db,"userProfiles",email)); await loadUserProfiles(); toast("User removed."); }
+    catch(e){ toast("Error: "+e.message,true); }
+  });
+};
+
+// ── CLEAR ALL RECORDS ─────────────────────────────────────────────────────────
+window.confirmClearAll=function(){
+  showConfirm("Clear All Records",`Permanently delete all ${allRecords.length} QC records from Firebase? This cannot be undone.`,async()=>{
+    try{
+      const batch=writeBatch(db);
+      allRecords.forEach(r=>{ batch.delete(doc(db,"records",r.id)); });
+      await batch.commit();
+      toast("All records cleared.");
+    }catch(e){ toast("Error clearing records.",true); }
+  });
+};
+
+// ── CSV EXPORT ───────────────────────────────────────────────────────────────
+window.exportCSV=function(){
+  if(!allRecords.length){ toast("No records to export.",true); return; }
+  const headers=["Ticket #","L1 Analyst","QC Done By","Date Triaged","Date QC","Correct Ticket Type Selected","Has Been Triaged Properly","Correct Severity Assigned","Assigned to Right Person/Team","Professional Initial Response Sent","Internal Comment Added for Assignee",...TICKET_FIELDS,"QC Score",`Max Score (${ACTUAL_MAX})`,"QC Notes"];
+  const esc=v=>`"${(v||"").toString().replace(/"/g,'""')}"`; 
+  const rows=allRecords.map(r=>{ const score=r.score!==undefined?r.score:calcScore(r); return [esc(r.ticketNumber),esc(r.l1Person),esc(r.qcDoneBy||""),esc(r.dateTriaged),esc(r.dateQC),esc(r.qc?.["ticket-type"]),esc(r.qc?.triage),esc(r.qc?.severity),esc(r.qc?.assigned),esc(r.qc?.["initial-response"]||""),esc(r.qc?.["internal-comment"]||""),...TICKET_FIELDS.map(f=>esc(r.tf?.[f]||"")),esc(score%1===0?score:score.toFixed(1)),esc(ACTUAL_MAX),esc(r.qcNotes||"")].join(","); });
+  const csv=[headers.map(h=>`"${h}"`).join(","),...rows].join("\r\n");
+  const blob=new Blob(["\uFEFF"+csv],{type:"text/csv;charset=utf-8"});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement("a"); a.href=url; a.download="SD_QC_Master_Records.csv";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  URL.revokeObjectURL(url);
+  toast("Master CSV downloaded.");
+};
+
+// ── HELPERS ──────────────────────────────────────────────────────────────────
+window.switchTab=function(tab,el){
+  if(tab==="admin"&&!isAdmin(currentUser?.email)){ toast("Access Restricted — Admins only.",true); return; }
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  el.classList.add("active");
+  document.getElementById("view-"+tab).classList.add("active");
+  if(tab==="records") renderRecords();
+  if(tab==="admin") loadUserProfiles();
+};
+
+window.updateCount=function(){ const n=allRecords.length; const el=document.getElementById("topbar-count"); if(el) el.textContent=`${n} QC record${n!==1?"s":""} saved`; };
+window.updateStorageInfo=function(){ const el=document.getElementById("storage-info"); if(el) el.textContent=`${allRecords.length} records stored in Firebase.`; };
+
+function showConfirm(title,msg,cb){ document.getElementById("confirm-title").textContent=title; document.getElementById("confirm-msg").textContent=msg; document.getElementById("confirm-ok-btn").onclick=()=>{ closeModal("modal-confirm"); cb(); }; document.getElementById("modal-confirm").classList.add("open"); }
+window.closeModal=function(id){ document.getElementById(id).classList.remove("open"); };
+document.querySelectorAll(".modal-overlay").forEach(m=>{ m.addEventListener("click",e=>{ if(e.target===m) closeModal(m.id); }); });
+
+let toastTimer;
+window.toast=function(msg,isErr){ const el=document.getElementById("toast"); el.textContent=msg; el.className=isErr?"error":""; clearTimeout(toastTimer); requestAnimationFrame(()=>{ el.classList.add("show"); toastTimer=setTimeout(()=>el.classList.remove("show"),3800); }); };
+
+</script>
+</body>
+</html>
